@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.arcrobotics.ftclib.controller.PIDFController;
 import com.arcrobotics.ftclib.hardware.motors.Motor;
-import com.bylazar.configurables.annotations.Configurable;
+//import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.TelemetryManager;
 
 import java.lang.reflect.InvocationTargetException;
 
-@Configurable
+//@Configurable
 public class BioBuzzOuttake {
     public DcMotorEx outtakeMotor;
     public DcMotor transfer;
@@ -50,15 +50,15 @@ public class BioBuzzOuttake {
         this(Kp, Ki, Kd, Kf, hasTurret);
         this.turretPosition = turretPosition;
     }
-    public void runOuttake(double velocity){
+    public void runOuttake(double velocity) {
         double pidfOutput = pidf.calculate(outtakeMotor.getVelocity(), velocity);
-        if(Math.abs(pidfOutput) <= 1) {
+        if (Math.abs(pidfOutput) <= 1) {
             outtakeMotor.setPower(pidfOutput);
-        }else{
-            outtakeMotor.setPower(pidfOutput/Math.abs(pidfOutput));
+        } else {
+            outtakeMotor.setPower(pidfOutput / Math.abs(pidfOutput));
         }
-        TelemetryManager.addOneTime("Error", pidf.getPositionError());
-        TelemetryManager.addOneTime("Outtake velocity");
+        //TelemetryManager.addOneTime("Error", pidf.getPositionError());
+        //TelemetryManager.addOneTime("Outtake velocity");
     }
     /*public void addToEncoderPosition(double add){
         if(Double.isNaN(add)){

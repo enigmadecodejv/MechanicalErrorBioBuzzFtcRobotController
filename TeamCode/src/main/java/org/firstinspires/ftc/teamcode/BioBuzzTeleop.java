@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import static java.io.File.separator;
 
 import com.arcrobotics.ftclib.controller.PIDFController;
-import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -19,7 +18,7 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.Scanner;
 
-@Configurable
+
 @TeleOp(name = "BioBuzzTeleop", group = "MechanicalError")
 public class BioBuzzTeleop extends LinearOpMode {
     public static double outtakeKp = 1; public static double outtakeKi = 0; public static double outtakeKd = 0; public static double outtakeKf = 0;
@@ -51,7 +50,7 @@ public class BioBuzzTeleop extends LinearOpMode {
             servoStrings = new String[]{"frontGate", "backGate", "flower0", "flower1"};
         }
         try {
-            TelemetryManager.startTelemetryManager(telemetry);
+            //TelemetryManager.startTelemetryManager(telemetry);
             ConfigManager.startConfigManager("Config.yml", hardwareMap);
 
             GamepadManager.startGamepadManager(gamepad1, gamepad2);
@@ -93,14 +92,17 @@ public class BioBuzzTeleop extends LinearOpMode {
         double lastOuttakeKp = outtakeKp; double lastOuttakeKi = outtakeKi; double lastOuttakeKd = outtakeKd; double lastOuttakeKf = outtakeKf;
         while(opModeIsActive()){
             try {
-                if(lastOuttakeKp != outtakeKp || lastOuttakeKi != outtakeKi || lastOuttakeKd != outtakeKd || lastOuttakeKf != outtakeKf){
+                /*if(lastOuttakeKp != outtakeKp || lastOuttakeKi != outtakeKi || lastOuttakeKd != outtakeKd || lastOuttakeKf != outtakeKf){
                     TelemetryManager.add("Outtake coeffs have changed from");
                     TelemetryManager.add("Kp", lastOuttakeKp);
                     TelemetryManager.add("Ki", lastOuttakeKi);
                     TelemetryManager.addOneTime("Kd", lastOuttakeKd);
                     TelemetryManager.addOneTime("Kf", lastOuttakeKf);
                     outtake.pidf = new PIDFController(lastOuttakeKp, lastOuttakeKi, lastOuttakeKd, lastOuttakeKf);
-                }
+                }*/
+
+
+
                 /*int[] tags = null;
                 Pose goalPose;
                 if(GamepadManager.getOutBool("autoAlign")){
@@ -152,12 +154,12 @@ public class BioBuzzTeleop extends LinearOpMode {
                     telemetry.update();
                 }
             }
-            TelemetryManager.addOneTime("Outtake Kp", outtakeKp);
-            TelemetryManager.addOneTime("Outtake Ki", outtakeKi);
-            TelemetryManager.addOneTime("Outtake Kd", outtakeKd);
-            TelemetryManager.addOneTime("Outtake Kf", outtakeKf);
+            //TelemetryManager.addOneTime("Outtake Kp", outtakeKp);
+            //TelemetryManager.addOneTime("Outtake Ki", outtakeKi);
+            //TelemetryManager.addOneTime("Outtake Kd", outtakeKd);
+            //TelemetryManager.addOneTime("Outtake Kf", outtakeKf);
             lastOuttakeKp = outtakeKp; lastOuttakeKi = outtakeKi; lastOuttakeKd = outtakeKd; lastOuttakeKf = outtakeKf;
-            TelemetryManager.update();
+            //TelemetryManager.update();
         }
     }
 }

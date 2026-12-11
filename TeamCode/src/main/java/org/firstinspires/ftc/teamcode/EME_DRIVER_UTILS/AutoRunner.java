@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS;
+/*package org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS;
 
 import static java.io.File.separator;
 
@@ -49,7 +49,7 @@ public class AutoRunner extends LinearOpMode {
         try {
             ConfigManager.startConfigManager("Config.yml", hardwareMap);
             HardwareManager.startHardwareManager(hardwareMap, ConfigManager.config.get("limelight") != null);
-            TelemetryManager.startTelemetryManager(telemetry);
+            //TelemetryManager.startTelemetryManager(telemetry);
             GamepadManager.startGamepadManager(gamepad1, gamepad2);
         } catch (Exception e) {
             while (!gamepad1.a) {
@@ -177,3 +177,4 @@ public class AutoRunner extends LinearOpMode {
         }
     }
 }
+*/

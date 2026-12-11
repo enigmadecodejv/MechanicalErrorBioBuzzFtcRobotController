@@ -46,7 +46,7 @@ repositories {
 }
 dependencies {
     implementation project(':FtcRobotController')
-    implementation 'com.bylazar:docs:1.0.9'
-    implementation 'com.bylazar:fullpanels:1.0.16'
+    //implementation 'com.bylazar:docs:1.0.9'
+    //implementation 'com.bylazar:fullpanels:1.0.16'
     implementation("dev.frozenmilk.sinister:Sloth:0.3.2")
 }

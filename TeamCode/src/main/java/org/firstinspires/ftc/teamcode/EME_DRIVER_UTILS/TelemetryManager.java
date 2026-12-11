@@ -1,15 +1,15 @@
 package org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS;
 
-import com.bylazar.telemetry.PanelsTelemetry;
+/*import com.bylazar.telemetry.PanelsTelemetry;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Map;*/
 
 public class TelemetryManager {
-    public static class Data{
+/*    public static class Data{
         private final String caption;
         private final Object obj;
         Data(String caption, Object obj){
@@ -211,7 +211,7 @@ public class TelemetryManager {
         updateTelemetryWithKey(key);
         updatePanelsWithKey(key);
     }
-
+*/
     public static String exceptionPrintout(Throwable e){
         StringBuilder info = new StringBuilder();
         info.append(e.getMessage());
