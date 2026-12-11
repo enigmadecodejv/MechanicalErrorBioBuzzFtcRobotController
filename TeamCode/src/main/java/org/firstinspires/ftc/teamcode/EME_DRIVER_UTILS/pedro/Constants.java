@@ -15,6 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.ConfigManager;
 
 public class Constants {
     public static Follower create(HardwareMap h) {
@@ -24,15 +25,24 @@ public class Constants {
                 new Foresight(foresightConfig)
         );
     }
+    private static DcMotorSimple.Direction isReversed(String name){
+        if(ConfigManager.config.get(name + "Reversed").equals("T")){
+            return DcMotorSimple.Direction.REVERSE;
+        }else if(ConfigManager.config.get(name + "Reversed").equals("F")){
+            return DcMotorSimple.Direction.FORWARD;
+        }else{
+            throw new NullPointerException("Please put your motors' reversals in your config");
+        }
+    }
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
-        c.frontLeftName.set("frontLeft");
-        c.frontRightName.set("frontRight");
-        c.backLeftName.set("backLeft");
-        c.backRightName.set("backRight");
-        c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
-        c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
-        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
-        c.backRightDirection.set(DcMotorSimple.Direction.REVERSE);
+        c.frontLeftName.set(ConfigManager.config.get("FrontLeft"));
+        c.frontRightName.set(ConfigManager.config.get("FrontRight"));
+        c.backLeftName.set(ConfigManager.config.get("BackLeft"));
+        c.backRightName.set(ConfigManager.config.get("BackRight"));
+        c.frontLeftDirection.set(isReversed("FrontLeft"));
+        c.frontRightDirection.set(isReversed("FrontRight"));
+        c.backLeftDirection.set(isReversed("BackLeft"));
+        c.backRightDirection.set(isReversed("BackRight"));
     });
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");

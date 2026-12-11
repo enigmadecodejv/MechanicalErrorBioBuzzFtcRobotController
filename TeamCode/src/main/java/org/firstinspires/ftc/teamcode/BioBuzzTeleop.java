@@ -16,12 +16,13 @@ import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.PedroManager;
 import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.TelemetryManager;
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.Scanner;
 
 @Configurable
 @TeleOp(name = "BioBuzzTeleop", group = "MechanicalError")
 public class BioBuzzTeleop extends LinearOpMode {
-    public static double[] outtakeCoeffs = {0,0,0,0};
+    public static double outtakeKp = 1; public static double outtakeKi = 0; public static double outtakeKd = 0; public static double outtakeKf = 0;
     public static double[] autoAlignCoeffs = {0,0,0,0};
 
     public static final int[] redGoalTippedTags = {30,31,32,33};
@@ -45,23 +46,29 @@ public class BioBuzzTeleop extends LinearOpMode {
     public void runOpMode(){
         String[] servoStrings;
         if(hasTurret){
-            servoStrings = new String[]{"transfer", "turret", "frontGate", "backGate", "matchLoaderRight", "matchLoaderLeft"};
+            servoStrings = new String[]{"turret", "frontGate", "backGate", "flower0", "flower1"};
         }else{
-            servoStrings = new String[]{"transfer","frontGate", "backGate", "matchLoaderRight", "matchLoaderLeft"};
+            servoStrings = new String[]{"frontGate", "backGate", "flower0", "flower1"};
         }
         try {
-            ConfigManager.startConfigManager("Config.yml", hardwareMap);
-            GamepadManager.startGamepadManager(gamepad1, gamepad2);
-            HardwareManager.startHardwareManager(hardwareMap, ConfigManager.config.get("limelight") != null, new String[]{"outtake", "frontIntake", "backIntake"}, new String[]{});
             TelemetryManager.startTelemetryManager(telemetry);
+            ConfigManager.startConfigManager("Config.yml", hardwareMap);
+
+            GamepadManager.startGamepadManager(gamepad1, gamepad2);
+            HardwareManager.startHardwareManager(hardwareMap, ConfigManager.config.get("limelight") != null, new String[]{"outtake", "frontIntake", "backIntake", "transfer"}, servoStrings);
+
             drive = new ManualDrive();
             intake = new Intake();
-            outtake = new BioBuzzOuttake(outtakeCoeffs[0], outtakeCoeffs[1], outtakeCoeffs[2], outtakeCoeffs[3], hasTurret);
+            outtake = new BioBuzzOuttake(outtakeKp, outtakeKi, outtakeKd, outtakeKf, hasTurret);
             //vision = new VisionManager(drive, new PIDFController(autoAlignCoeffs[0], autoAlignCoeffs[1], autoAlignCoeffs[2], autoAlignCoeffs[3]));
             File positionFile = new File(System.getProperty("user.dir") + separator + "sdcard" + separator + "FIRST" + separator + "Position.txt");
-            try(Scanner reader = new Scanner(positionFile)) {
-                String[] position = reader.nextLine().split(", ");
-                pedro = new PedroManager(Double.parseDouble(position[0]), Double.parseDouble(position[1]), Double.parseDouble(position[2]), hardwareMap);
+            if(positionFile.exists()) {
+                try (Scanner reader = new Scanner(positionFile)) {
+                    String[] position = reader.nextLine().split(", ");
+                    pedro = new PedroManager(Double.parseDouble(position[0]), Double.parseDouble(position[1]), Double.parseDouble(position[2]), hardwareMap);
+                }
+            }else{
+                pedro = new PedroManager(0,0,0,hardwareMap);
             }
         }catch(Exception e){
             while(opModeInInit() && !gamepad1.a){
@@ -79,12 +86,21 @@ public class BioBuzzTeleop extends LinearOpMode {
                     redSide = false;
                 }
             }
-        } catch (IllegalAccessException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
         waitForStart();
+        double lastOuttakeKp = outtakeKp; double lastOuttakeKi = outtakeKi; double lastOuttakeKd = outtakeKd; double lastOuttakeKf = outtakeKf;
         while(opModeIsActive()){
             try {
+                if(lastOuttakeKp != outtakeKp || lastOuttakeKi != outtakeKi || lastOuttakeKd != outtakeKd || lastOuttakeKf != outtakeKf){
+                    TelemetryManager.add("Outtake coeffs have changed from");
+                    TelemetryManager.add("Kp", lastOuttakeKp);
+                    TelemetryManager.add("Ki", lastOuttakeKi);
+                    TelemetryManager.addOneTime("Kd", lastOuttakeKd);
+                    TelemetryManager.addOneTime("Kf", lastOuttakeKf);
+                    outtake.pidf = new PIDFController(lastOuttakeKp, lastOuttakeKi, lastOuttakeKd, lastOuttakeKf);
+                }
                 /*int[] tags = null;
                 Pose goalPose;
                 if(GamepadManager.getOutBool("autoAlign")){
@@ -123,17 +139,12 @@ public class BioBuzzTeleop extends LinearOpMode {
                 }else {*/
                 drive.runWheels();
                 //}
-                if(GamepadManager.getOutBool("doIntakeRight")){
-                    intake.intakeRight();
-                }
-                if(GamepadManager.getOutBool("doIntakeLeft")){
-                    intake.intakeLeft();
-                }
+                intake.intake();
                 outtake.outtake();
                 if(GamepadManager.getOutBool("localize")){
                     //pedro.robot.setPose(vision.localize());
                 }
-            }catch (IllegalAccessException e){
+            }catch (Exception e){
                 while(opModeIsActive() && !gamepad1.a){
                     telemetry.addLine("Press gamepad1.a to continue");
                     telemetry.addLine("An error occurred in the run sequence:");
@@ -141,6 +152,12 @@ public class BioBuzzTeleop extends LinearOpMode {
                     telemetry.update();
                 }
             }
+            TelemetryManager.addOneTime("Outtake Kp", outtakeKp);
+            TelemetryManager.addOneTime("Outtake Ki", outtakeKi);
+            TelemetryManager.addOneTime("Outtake Kd", outtakeKd);
+            TelemetryManager.addOneTime("Outtake Kf", outtakeKf);
+            lastOuttakeKp = outtakeKp; lastOuttakeKi = outtakeKi; lastOuttakeKd = outtakeKd; lastOuttakeKf = outtakeKf;
+            TelemetryManager.update();
         }
     }
 }

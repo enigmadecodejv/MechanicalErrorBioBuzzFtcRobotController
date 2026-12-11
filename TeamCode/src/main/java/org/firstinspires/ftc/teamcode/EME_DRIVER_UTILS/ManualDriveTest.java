@@ -48,7 +48,7 @@ public class ManualDriveTest extends LinearOpMode {
                     telemetry.addLine("Otherwise, you have a problem.");
                     drive.runWheels();
                 }
-            }catch(IllegalAccessException e){
+            }catch(Exception e){
                 telemetry.addLine("An exception occurred: " + e.getMessage());
                 StackTraceElement[] stack = e.getStackTrace();
                 for(int i = 0; i < stack.length; i++){

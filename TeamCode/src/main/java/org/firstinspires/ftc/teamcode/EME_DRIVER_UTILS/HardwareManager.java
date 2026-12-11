@@ -12,7 +12,7 @@ import java.util.Map;
 public class HardwareManager {
     public static String[] motorNames = {"FrontLeft", "BackLeft", "FrontRight", "BackRight"};
     private static Map<String, DcMotor> motors;
-    public static String[] servoNames = {};
+    public static String[] servoNames = {"flower0"};
     private static Map<String, Servo> servos;
     private static Limelight3A limelight;
     public static HardwareMap hardwareMap;
@@ -30,9 +30,11 @@ public class HardwareManager {
             DcMotor motor = hardwareMap.get(DcMotor.class, ConfigManager.config.get(name));
             motors.put(name, motor);
             if(ConfigManager.config.get(name + "Reversed").equals("T")){
-                motor.setDirection(DcMotorSimple.Direction.REVERSE);
+                motor.setDirection(DcMotor.Direction.FORWARD);
+            }else if(ConfigManager.config.get(name + "Reversed").equals("F")){
+                motor.setDirection(DcMotor.Direction.FORWARD);
             }else{
-                motor.setDirection(DcMotorSimple.Direction.FORWARD);
+                throw new NullPointerException("Your motor reversal is not T or F");
             }
         }
         if(newServoNames != null && newServoNames.length != 0){

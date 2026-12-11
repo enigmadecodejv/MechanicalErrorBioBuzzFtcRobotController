@@ -1,0 +1,60 @@
+#Please replace each of the null values with your actual configuration values
+#
+#Motors
+FrontLeft: frontLeft
+FrontRight: frontRight
+BackLeft: backLeft
+BackRight: backRight
+#
+frontIntake: intakeFront
+backIntake: intakeBack
+outtake: shooter
+transfer: transfer
+#
+#Motor reversals
+FrontRightReversed: T
+BackRightReversed: T
+FrontLeftReversed: F
+BackLeftReversed: T
+#
+frontIntakeReversed: F
+backIntakeReversed: F
+outtakeReversed: F
+transferReversed: F
+#
+#Servos
+backLight: backLight
+frontLight: frontLight
+frontGate: frontGate
+backGate: backGate
+flower0: matchLoaderRight
+flower1: matchLoaderLeft
+#
+#Gamepad commands
+#Put the name of the gamepad (e.g. gamepad1 or gamepad2) followed by a . and then the field in that
+#gamepad you want the name to map to (e.g. a, left_trigger, or left_stick_x).
+#An example of what you might put is gamepad2.left_stick_x
+isRedSide: gamepad1.a
+isBlueSide: gamepad1.b
+#
+drive: gamepad1.left_stick_y
+strafe: gamepad1.left_stick_x
+turn: gamepad1.right_stick_x
+#
+autoAlign: gamepad1.y
+doIntakeRight: gamepad1.right_trigger
+doIntakeRightRange: "0.25,1"
+doIntakeLeft: gamepad1.left_trigger
+doIntakeLeftRange: "0.25,1"
+openFrontGate: gamepad1.a
+openBackGate: gamepad1.b
+localize: gamepad1.x
+#
+#limelight scaling and offsets
+limelight scaling x: "1.0"
+limelight offset x: "0.0"
+limelight scaling y: "1.0"
+limelight offset y: "0.0"
+limelight rotation offset: "0.0"
+RobotWidth: "18.0"
+RobotHeight: "18.0"

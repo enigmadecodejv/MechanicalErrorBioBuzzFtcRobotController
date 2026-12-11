@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import java.lang.reflect.InvocationTargetException;
+
 public class ManualDrive {
     public enum NaNTurnBehavior{
         SET_TO_ZERO,
@@ -22,7 +24,7 @@ public class ManualDrive {
         rightBackDrive = HardwareManager.getMotor("BackRight");
     }
 
-    public void runWheels() throws IllegalAccessException {
+    public void runWheels() throws IllegalAccessException, NoSuchFieldException, InvocationTargetException, NoSuchMethodException {
         // Run wheels in POV mode (note: The joystick goes negative when pushed forward, so negate it)
         // In this mode the Left stick moves the robot fwd and back, the Right stick turns left and right.
         // This way it's also easy to just drive straight, or just turn.\
@@ -55,7 +57,7 @@ public class ManualDrive {
         rightFrontDrive.setPower(rightFront * speed);
         rightBackDrive.setPower(rightBack * speed);
     }
-    public void runGivenTurn(double turn, NaNTurnBehavior NaNBehavior) throws IllegalAccessException{
+    public void runGivenTurn(double turn, NaNTurnBehavior NaNBehavior) throws IllegalAccessException, NoSuchFieldException, InvocationTargetException, NoSuchMethodException {
         // Run wheels in POV mode (note: The joystick goes negative when pushed forward, so negate it)
         // In this mode the Left stick moves the robot fwd and back, the turn given rotates it.
         // This way it's easy to drive while using a set turn

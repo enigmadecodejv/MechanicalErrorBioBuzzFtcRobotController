@@ -10,6 +10,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.ConfigManager;
 import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.GamepadManager;
 import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.HardwareManager;
+import org.firstinspires.ftc.teamcode.EME_DRIVER_UTILS.TelemetryManager;
+
+import java.lang.reflect.InvocationTargetException;
 
 @Configurable
 public class BioBuzzOuttake {
@@ -24,9 +27,11 @@ public class BioBuzzOuttake {
     private double turretPosition = 0;
     public static double rotNums;
     public static double turretMargin;
-    public static double gateOpen = 0;
-    public static double gateClosed = 0.25;
-    public static double transferPower = 0.8;
+    public static double backGateOpen = 0;
+    public static double backGateClosed = 0.15  ;
+    public static double frontGateOpen = 0.25;
+    public static double frontGateClosed = 0;
+    public static double transferPower = -0.8;
     public static double outtakeVelocity = 1000;
 
     public double positionToHeadTo = 0;
@@ -46,7 +51,14 @@ public class BioBuzzOuttake {
         this.turretPosition = turretPosition;
     }
     public void runOuttake(double velocity){
-        outtakeMotor.setPower(pidf.calculate(outtakeMotor.getVelocity(), velocity));
+        double pidfOutput = pidf.calculate(outtakeMotor.getVelocity(), velocity);
+        if(Math.abs(pidfOutput) <= 1) {
+            outtakeMotor.setPower(pidfOutput);
+        }else{
+            outtakeMotor.setPower(pidfOutput/Math.abs(pidfOutput));
+        }
+        TelemetryManager.addOneTime("Error", pidf.getPositionError());
+        TelemetryManager.addOneTime("Outtake velocity");
     }
     /*public void addToEncoderPosition(double add){
         if(Double.isNaN(add)){
@@ -75,22 +87,23 @@ public class BioBuzzOuttake {
         positionToHeadTo = heading;
     }
     public void openFrontGate(){
-        frontGate.setPosition(gateOpen);
+        frontGate.setPosition(frontGateOpen);
     }
     public void closeFrontGate(){
-        frontGate.setPosition(gateClosed);
+        frontGate.setPosition(frontGateClosed);
     }
     public void openBackGate(){
-        backGate.setPosition(gateOpen);
+        backGate.setPosition(backGateOpen);
     }
     public void closeBackGate(){
-        backGate.setPosition(gateClosed);
+        backGate.setPosition(backGateClosed);
     }
     public void transfer(){
         transfer.setPower(transferPower);
     }
     public void outtake(boolean openFrontGate, boolean openBackGate){
         runOuttake(outtakeVelocity);
+        transfer.setPower(0);
         if(openFrontGate){
             openFrontGate();
             transfer();
@@ -109,7 +122,7 @@ public class BioBuzzOuttake {
         lastEncoderPosition = turretEncoder.getPosition();
 
     }
-    public void outtake() throws IllegalAccessException{
+    public void outtake() throws IllegalAccessException, NoSuchMethodException, NoSuchFieldException, InvocationTargetException {
         outtake(GamepadManager.getOutBool("openFrontGate"), GamepadManager.getOutBool("openBackGate"));
     }
 }
