@@ -32,13 +32,13 @@ public class BioBuzzOuttake {
     public static double frontGateOpen = 0.25;
     public static double frontGateClosed = 0;
     public static double transferPower = -0.8;
-    public static double outtakeVelocity = 1000;
+    public static double outtakeVelocity = 0;
 
     public double positionToHeadTo = 0;
     public BioBuzzOuttake(double Kp, double Ki, double Kd, double Kf, boolean hasTurret){
         pidf = new PIDFController(Kp, Ki, Kd, Kf);
         outtakeMotor = HardwareManager.hardwareMap.get(DcMotorEx.class, ConfigManager.config.get("outtake"));
-        transfer = HardwareManager.getMotor("transfer");
+        //transfer = HardwareManager.getMotor("transfer");
         if(hasTurret) {
             turretServo = HardwareManager.getServo("turret");
             turretEncoder = HardwareManager.hardwareMap.get(Motor.Encoder.class, ConfigManager.config.get("turretEncoder"));
@@ -103,18 +103,18 @@ public class BioBuzzOuttake {
     }
     public void outtake(boolean openFrontGate, boolean openBackGate){
         runOuttake(outtakeVelocity);
-        transfer.setPower(0);
+        //transfer.setPower(0);
         if(openFrontGate){
-            openFrontGate();
-            transfer();
+            //openFrontGate();
+            //transfer();
         }else{
-            closeFrontGate();
+            //closeFrontGate();
         }
         if(openBackGate){
-            openBackGate();
-            transfer();
+            //openBackGate();
+            //transfer();
         }else{
-            closeBackGate();
+            //closeBackGate();
         }
     }
     public void update(){
