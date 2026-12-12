@@ -21,7 +21,7 @@ import java.util.Scanner;
 
 @TeleOp(name = "BioBuzzTeleop", group = "MechanicalError")
 public class BioBuzzTeleop extends LinearOpMode {
-    public static double outtakeKp = 1; public static double outtakeKi = 0; public static double outtakeKd = 0; public static double outtakeKf = 0;
+    public static double outtakeKp = 0; public static double outtakeKi = 0; public static double outtakeKd = 0; public static double outtakeKf = 0;
     public static double[] autoAlignCoeffs = {0,0,0,0};
 
     public static final int[] redGoalTippedTags = {30,31,32,33};
@@ -102,7 +102,6 @@ public class BioBuzzTeleop extends LinearOpMode {
                 }*/
 
 
-
                 /*int[] tags = null;
                 Pose goalPose;
                 if(GamepadManager.getOutBool("autoAlign")){
@@ -126,11 +125,11 @@ public class BioBuzzTeleop extends LinearOpMode {
                         }
                     }
                     if(!hasTurret){
+                        Pose robotPose = pedro.robot.getPosition();
                         if(vision.limelight.getDX() == Double.NaN){
-                            Pose robotPose = pedro.robot.getPosition();
                             pedro.setPosition(robotPose.x, robotPose.y, goalPose.getHeading());
                         }else{
-                            vision.rotateTo(tags);
+                            pedro.setPosition(robotPose.x, robotPose.y, robotPose.getHeading() + vision.limelight.getDX())
                         }
                     }else{
                         if(vision.limelight.getDX() == Double.NaN){
